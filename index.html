@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CallWise — Voice AI</title>
+  <!-- Tailwind Play CDN for quick demo. Replace with your compiled Tailwind in production. -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* small custom tweaks */
+    .glass {
+      background: linear-gradient(180deg, rgba(255,255,255,0.45), rgba(255,255,255,0.25));
+      backdrop-filter: blur(8px);
+    }
+  </style>
+</head>
+<body class="bg-gray-50 text-slate-800 antialiased">
+
+  <!-- NAV -->
+  <header class="bg-white shadow-sm">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-4">
+        <div class="w-10 h-10 bg-gradient-to-br from-indigo-600 to-purple-500 rounded-lg flex items-center justify-center text-white font-semibold">
+          <!-- Phone icon -->
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.86 19.86 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.86 19.86 0 0 1 2.09 4.18 2 2 0 0 1 4 2h3a2 2 0 0 1 2 1.72c.12 1.02.43 2.02.92 2.94a2 2 0 0 1-.45 2.11L8.91 10.09a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.11-.45c.92.49 1.92.8 2.94.92A2 2 0 0 1 22 16.92z" fill="currentColor"/></svg>
+        </div>
+        <div>
+          <div class="font-bold text-lg">CallWise</div>
+          <div class="text-xs text-slate-500 -mt-0.5">Voice AI assistant</div>
+        </div>
+      </div>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm text-slate-600">
+        <a href="index.html" class="hover:text-slate-900 font-medium">Home</a>
+        <a href="dashboard.html" class="hover:text-slate-900">Dashboard</a>
+        <a href="callhistory.html" class="hover:text-slate-900">Call History</a>
+        <a href="task.html" class="hover:text-slate-900">Tasks</a>
+        <a href="document.html" class="hover:text-slate-900">Documents</a>
+        <a href="insight.html" class="hover:text-slate-900">Insights</a>
+        <a href="contact.html" class="hover:text-slate-900">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a href="#" class="hidden md:inline-block text-sm px-4 py-2 rounded-lg border border-slate-200 hover:bg-slate-50">Log in</a>
+        <a href="callhistory.html" class="inline-flex items-center gap-2 bg-gradient-to-r from-indigo-600 to-purple-500 text-white px-4 py-2 rounded-lg shadow hover:scale-[1.01] transform transition">Call Now
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none"><path d="M15 10l4.553-2.276A1 1 0 0 1 21 8.618v6.764a1 1 0 0 1-1.447.894L15 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <main class="max-w-7xl mx-auto px-6 pt-12">
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <div class="lg:col-span-7">
+        <h1 class="text-4xl md:text-5xl font-extrabold leading-tight text-slate-900">
+          Your Voice, <span class="bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 to-purple-500">AI-Powered Results</span>
+        </h1>
+        <p class="mt-4 text-lg text-slate-600 max-w-xl">Call CallWise, speak naturally, and get instant answers, documents, and tasks delivered by SMS or email. No app, no typing — just talk.</p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a href="sign up.html" class="inline-flex items-center gap-2 bg-indigo-600 text-white px-5 py-3 rounded-lg shadow hover:opacity-95">
+            Start Your Call
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a href="#how" class="inline-flex items-center gap-2 border border-slate-200 px-4 py-3 rounded-lg text-slate-700">Learn More</a>
+        </div>
+
+        <!-- small features row -->
+        <div class="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-xl">
+          <div class="flex items-start gap-3">
+            <div class="w-10 h-10 rounded-lg bg-indigo-50 flex items-center justify-center text-indigo-600">
+              <!-- icon -->
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none"><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div>
+              <div class="font-semibold text-sm">Real-time Conversation</div>
+              <div class="text-xs text-slate-500">Instant voice replies while you talk.</div>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-3">
+            <div class="w-10 h-10 rounded-lg bg-rose-50 flex items-center justify-center text-rose-600">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none"><path d="M12 20v-8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 12h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div>
+              <div class="font-semibold text-sm">Auto Summaries</div>
+              <div class="text-xs text-slate-500">Get short and long summaries by email.</div>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-3">
+            <div class="w-10 h-10 rounded-lg bg-emerald-50 flex items-center justify-center text-emerald-600">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none"><path d="M3 7h18M6 12h12M10 17h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div>
+              <div class="font-semibold text-sm">Voice-to-Document</div>
+              <div class="text-xs text-slate-500">Dictate letters, sermons, & proposals.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- right column: floating call widget -->
+      <div class="lg:col-span-5 flex justify-center lg:justify-end">
+        <div class="w-full max-w-md">
+          <div class="rounded-2xl p-6 shadow-2xl" style="background: linear-gradient(135deg,#6b46c1 0%, #7c3aed 40%, #9f7aea 100%); color: white;">
+            <div class="flex items-center justify-between">
+              <div class="text-sm font-semibold">Live Call Active</div>
+              <div class="text-xs bg-white/20 px-2 py-1 rounded-md">AI listening...</div>
+            </div>
+
+            <div class="mt-4 bg-white/10 rounded-lg p-4">
+              <div class="text-sm text-white/90">“Can you summarize this meeting for me?”</div>
+              <div class="mt-3 text-xs text-white/80">Processing your request...</div>
+            </div>
+
+            <div class="mt-4 flex items-center gap-3">
+              <div class="text-xs bg-white/10 px-3 py-2 rounded-full">⏳ Live</div>
+              <div class="text-xs bg-white/10 px-3 py-2 rounded-full">EN</div>
+              <div class="ml-auto text-xs opacity-90">+1 (555) 123-4567</div>
+            </div>
+          </div>
+
+          <!-- waveform -->
+          <div class="mt-6 h-12 bg-gradient-to-br from-indigo-50 to-purple-50 rounded-lg flex items-center px-3">
+            <svg class="w-full h-6" viewBox="0 0 100 24" fill="none" preserveAspectRatio="none"><path d="M0 12 Q6 6 12 12 T24 12 T36 12 T48 12 T60 12 T72 12 T84 12 T96 12 T100 12" stroke="#7c3aed" stroke-width="2" stroke-linecap="round"/></svg>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- HOW IT WORKS -->
+  <section id="how" class="max-w-7xl mx-auto px-6 py-14">
+    <div class="text-center">
+      <h2 class="text-2xl font-bold">How CallWise Works</h2>
+      <p class="mt-2 text-slate-600">Three simple steps to get AI-powered results</p>
+    </div>
+
+    <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="bg-white rounded-2xl p-6 shadow">
+        <div class="w-12 h-12 rounded-lg bg-indigo-50 flex items-center justify-center text-indigo-600"><div class="font-bold">1</div></div>
+        <h3 class="mt-4 font-semibold">Call the Number</h3>
+        <p class="mt-2 text-sm text-slate-500">Dial our dedicated CallWise number from any phone. No app or setup required.</p>
+      </div>
+
+      <div class="bg-white rounded-2xl p-6 shadow">
+        <div class="w-12 h-12 rounded-lg bg-indigo-50 flex items-center justify-center text-indigo-600"><div class="font-bold">2</div></div>
+        <h3 class="mt-4 font-semibold">Speak Naturally</h3>
+        <p class="mt-2 text-sm text-slate-500">Tell us what you need in your own words — ask questions, dictate notes, or request tasks.</p>
+      </div>
+
+      <div class="bg-white rounded-2xl p-6 shadow">
+        <div class="w-12 h-12 rounded-lg bg-indigo-50 flex items-center justify-center text-indigo-600"><div class="font-bold">3</div></div>
+        <h3 class="mt-4 font-semibold">Receive Results</h3>
+        <p class="mt-2 text-sm text-slate-500">Get summaries, documents, or answers delivered instantly by SMS or email.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- BUILT FOR EVERYONE (personas) -->
+  <section class="max-w-7xl mx-auto px-6 pb-14">
+    <div class="text-center">
+      <h3 class="text-xl font-bold">Built For Everyone</h3>
+      <p class="mt-2 text-slate-600">CallWise empowers diverse users with voice-first AI</p>
+    </div>
+
+    <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="bg-white rounded-2xl p-6 shadow flex gap-4 items-start">
+        <div class="w-12 h-12 rounded-lg bg-indigo-50 flex items-center justify-center text-indigo-600">
+          <!-- icon -->
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none"><path d="M12 2v20" stroke="currentColor" stroke-width="1.5"/></svg>
+        </div>
+        <div>
+          <div class="font-semibold">Professionals</div>
+          <div class="text-sm text-slate-500">Capture meeting notes, generate reports, and manage tasks hands-free.</div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-6 shadow flex gap-4 items-start">
+        <div class="w-12 h-12 rounded-lg bg-emerald-50 flex items-center justify-center text-emerald-600">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="1.5"/></svg>
+        </div>
+        <div>
+          <div class="font-semibold">Teachers</div>
+          <div class="text-sm text-slate-500">Create lesson plans, convert lectures to notes, and organize classroom materials.</div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-6 shadow flex gap-4 items-start">
+        <div class="w-12 h-12 rounded-lg bg-rose-50 flex items-center justify-center text-rose-600">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z" stroke="currentColor" stroke-width="1.5"/></svg>
+        </div>
+        <div>
+          <div class="font-semibold">Students</div>
+          <div class="text-sm text-slate-500">Get homework help, summaries, and study plans from voice calls.</div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-6 shadow flex gap-4 items-start">
+        <div class="w-12 h-12 rounded-lg bg-indigo-50 flex items-center justify-center text-indigo-600">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none"><path d="M12 4v16" stroke="currentColor" stroke-width="1.5"/></svg>
+        </div>
+        <div>
+          <div class="font-semibold">Accessibility Users</div>
+          <div class="text-sm text-slate-500">Fully voice-first interface designed for blind and low-vision users.</div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-6 shadow flex gap-4 items-start">
+        <div class="w-12 h-12 rounded-lg bg-amber-50 flex items-center justify-center text-amber-600">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none"><path d="M3 12h18" stroke="currentColor" stroke-width="1.5"/></svg>
+        </div>
+        <div>
+          <div class="font-semibold">Multilingual Users</div>
+          <div class="text-sm text-slate-500">Speak in your preferred language — CallWise understands multiple languages.</div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-6 shadow flex gap-4 items-start">
+        <div class="w-12 h-12 rounded-lg bg-sky-50 flex items-center justify-center text-sky-600">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none"><path d="M12 2l3 7h7l-5.5 4L19 22l-7-4-7 4 1.5-8L3 9h7z" stroke="currentColor" stroke-width="1.2"/></svg>
+        </div>
+        <div>
+          <div class="font-semibold">Busy People</div>
+          <div class="text-sm text-slate-500">Do things hands-free while driving, cooking, or multitasking.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- USE CASES -->
+  <section class="max-w-7xl mx-auto px-6 pb-14">
+    <div class="text-center">
+      <h3 class="text-xl font-bold">Practical Use Cases</h3>
+      <p class="mt-2 text-slate-600">Real-world scenarios where CallWise shines</p>
+    </div>
+
+    <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="bg-white rounded-2xl p-6 shadow">
+        <div class="flex items-start gap-4">
+          <div class="w-12 h-12 rounded-lg bg-indigo-50 flex items-center justify-center text-indigo-600">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none"><path d="M12 20l9-5-9-5-9 5 9 5z" stroke="currentColor" stroke-width="1.2"/></svg>
+          </div>
+          <div>
+            <div class="font-semibold">Live Q&A Calls</div>
+            <div class="text-sm text-slate-500">Ask any question and get instant, researched answers delivered by voice or text message.</div>
+            <div class="mt-3 text-xs text-slate-400 italic">Example: “What’s the capital of Australia and its population?”</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-6 shadow">
+        <div class="flex items-start gap-4">
+          <div class="w-12 h-12 rounded-lg bg-emerald-50 flex items-center justify-center text-emerald-600">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="1.2"/></svg>
+          </div>
+          <div>
+            <div class="font-semibold">Voice-to-Document</div>
+            <div class="text-sm text-slate-500">Dictate reports, essays, and letters. Receive formatted documents via email.</div>
+            <div class="mt-3 text-xs text-slate-400 italic">Example: “Create a meeting agenda for tomorrow’s 9am sync.”</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-6 shadow">
+        <div class="flex items-start gap-4">
+          <div class="w-12 h-12 rounded-lg bg-rose-50 flex items-center justify-center text-rose-600">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="1.2"/></svg>
+          </div>
+          <div>
+            <div class="font-semibold">Meeting Notes</div>
+            <div class="text-sm text-slate-500">Call during or after meetings to capture notes, action items, and decisions automatically.</div>
+            <div class="mt-3 text-xs text-slate-400 italic">Example: “Summarize today’s client meeting and list action items.”</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-6 shadow">
+        <div class="flex items-start gap-4">
+          <div class="w-12 h-12 rounded-lg bg-amber-50 flex items-center justify-center text-amber-600">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="1.2"/></svg>
+          </div>
+          <div>
+            <div class="font-semibold">Task Assignment</div>
+            <div class="text-sm text-slate-500">Convert spoken instructions into tasks and reminders that CallWise follows up on.</div>
+            <div class="mt-3 text-xs text-slate-400 italic">Example: “Find scholarships in Canada for African students and email me the list.”</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DARK "Behind the scenes" section -->
+  <section class="max-w-7xl mx-auto px-6 py-14">
+    <div class="rounded-2xl overflow-hidden bg-gradient-to-br from-slate-900 to-slate-800 p-10 shadow-xl">
+      <div class="text-center text-white">
+        <h3 class="text-2xl font-bold">What Happens Behind the Scenes</h3>
+        <p class="mt-2 text-slate-300">Advanced AI processing after every call</p>
+      </div>
+
+      <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6 text-white">
+        <div class="p-6 bg-white/5 rounded-lg">
+          <div class="font-semibold">Real-Time Transcription</div>
+          <p class="mt-2 text-sm text-slate-300">Voice is converted to text instantly using robust STT.</p>
+        </div>
+
+        <div class="p-6 bg-white/5 rounded-lg">
+          <div class="font-semibold">Smart Summarization</div>
+          <p class="mt-2 text-sm text-slate-300">AI extracts key points and creates concise summaries.</p>
+        </div>
+
+        <div class="p-6 bg-white/5 rounded-lg">
+          <div class="font-semibold">Task Extraction</div>
+          <p class="mt-2 text-sm text-slate-300">Action items and follow-ups are identified and queued.</p>
+        </div>
+
+        <div class="p-6 bg-white/5 rounded-lg">
+          <div class="font-semibold">AI Research</div>
+          <p class="mt-2 text-sm text-slate-300">Deeper research and context gathering for complex requests.</p>
+        </div>
+
+        <div class="p-6 bg-white/5 rounded-lg">
+          <div class="font-semibold">Document Formatting</div>
+          <p class="mt-2 text-sm text-slate-300">Outputs are formatted into professional documents.</p>
+        </div>
+
+        <div class="p-6 bg-white/5 rounded-lg">
+          <div class="font-semibold">Instant Delivery</div>
+          <p class="mt-2 text-sm text-slate-300">Results sent via SMS or email as soon as they're ready.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MULTILINGUAL -->
+  <section class="max-w-7xl mx-auto px-6 pb-14">
+    <div class="grid md:grid-cols-2 gap-8 items-center">
+      <div>
+        <h4 class="text-xl font-bold">Multilingual Support</h4>
+        <p class="mt-2 text-slate-600">Speak in your native language. CallWise understands and responds in multiple languages, making AI accessible to everyone worldwide.</p>
+        <ul class="mt-4 grid grid-cols-2 gap-2 text-sm text-slate-600">
+          <li>English</li>
+          <li>Español</li>
+          <li>Français</li>
+          <li>Twi</li>
+          <li>Português</li>
+          <li>Deutsch</li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="bg-white rounded-2xl p-6 shadow grid grid-cols-3 gap-4">
+          <!-- flags as simple colored boxes for demo -->
+          <div class="flex flex-col items-center gap-2">
+            <div class="w-12 h-8 rounded-sm bg-gradient-to-r from-indigo-500 to-indigo-300"></div>
+            <div class="text-xs text-slate-600">English</div>
+          </div>
+          <div class="flex flex-col items-center gap-2">
+            <div class="w-12 h-8 rounded-sm bg-gradient-to-r from-red-500 to-yellow-400"></div>
+            <div class="text-xs text-slate-600">Español</div>
+          </div>
+          <div class="flex flex-col items-center gap-2">
+            <div class="w-12 h-8 rounded-sm bg-gradient-to-r from-blue-500 to-white"></div>
+            <div class="text-xs text-slate-600">Français</div>
+          </div>
+          <div class="flex flex-col items-center gap-2">
+            <div class="w-12 h-8 rounded-sm bg-gradient-to-r from-emerald-500 to-green-300"></div>
+            <div class="text-xs text-slate-600">Twi</div>
+          </div>
+          <div class="flex flex-col items-center gap-2">
+            <div class="w-12 h-8 rounded-sm bg-gradient-to-r from-yellow-500 to-orange-300"></div>
+            <div class="text-xs text-slate-600">Português</div>
+          </div>
+          <div class="flex flex-col items-center gap-2">
+            <div class="w-12 h-8 rounded-sm bg-gradient-to-r from-gray-700 to-gray-400"></div>
+            <div class="text-xs text-slate-600">Deutsch</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRIVACY -->
+  <section class="max-w-4xl mx-auto px-6 pb-14">
+    <div class="bg-white rounded-2xl p-8 shadow">
+      <div class="text-center">
+        <h4 class="text-lg font-bold">Privacy First</h4>
+        <p class="mt-2 text-slate-600">Your data security is our top priority</p>
+      </div>
+
+      <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="p-4 border rounded-lg">
+          <div class="font-semibold">Minimal Storage Model</div>
+          <p class="text-sm text-slate-500 mt-2">We only store data temporarily to process your request. No long-term retention of conversations unless you opt in.</p>
+        </div>
+
+        <div class="p-4 border rounded-lg">
+          <div class="font-semibold">Automatic Deletion</div>
+          <p class="text-sm text-slate-500 mt-2">Transcripts and documents are automatically deleted after tasks complete and results are delivered.</p>
+        </div>
+
+        <div class="p-4 border rounded-lg">
+          <div class="font-semibold">End-to-End Encryption</div>
+          <p class="text-sm text-slate-500 mt-2">All calls and data transmissions are encrypted using industry-standard protocols.</p>
+        </div>
+
+        <div class="p-4 border rounded-lg">
+          <div class="font-semibold">You're in Control</div>
+          <p class="text-sm text-slate-500 mt-2">Request data deletion anytime. We comply immediately with no questions asked.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST / TESTIMONIALS -->
+  <section class="max-w-7xl mx-auto px-6 pb-20">
+    <div class="text-center">
+      <h4 class="text-xl font-bold">Trusted by Thousands</h4>
+      <p class="mt-2 text-slate-600">See what our users are saying</p>
+    </div>
+
+    <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="bg-white rounded-2xl p-6 shadow">
+        <div class="text-sm text-amber-500">★ ★ ★ ★ ★</div>
+        <p class="mt-3 text-slate-700">“CallWise has transformed how I capture meeting notes. I just call after every meeting and get perfect summaries in my inbox.”</p>
+        <div class="mt-4 text-xs text-slate-400">— Pastor A. • 12 calls this month</div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-6 shadow">
+        <div class="text-sm text-amber-500">★ ★ ★ ★ ★</div>
+        <p class="mt-3 text-slate-700">“Hands-free and accurate — great for driving and capturing ideas on the move.”</p>
+        <div class="mt-4 text-xs text-slate-400">— Elisha M. • Founder</div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-6 shadow">
+        <div class="text-sm text-amber-500">★ ★ ★ ★ ★</div>
+        <p class="mt-3 text-slate-700">“Perfect for teachers — I convert lectures to outlines without any typing.”</p>
+        <div class="mt-4 text-xs text-slate-400">— Dr. K • Education</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-white border-t">
+    <div class="max-w-7xl mx-auto px-6 py-8">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div>
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 bg-gradient-to-br from-indigo-600 to-purple-500 rounded-md flex items-center justify-center text-white font-bold">C</div>
+            <div>
+              <div class="font-bold">CallWise</div>
+              <div class="text-sm text-slate-500">Voice AI assistant</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex gap-8 text-sm text-slate-600">
+          <div class="space-y-1">
+            <div class="font-semibold text-slate-800">Product</div>
+            <a class="block" href="#">Features</a>
+            <a class="block" href="#">How it works</a>
+          </div>
+
+          <div class="space-y-1">
+            <div class="font-semibold text-slate-800">Company</div>
+            <a class="block" href="#">Privacy</a>
+            <a class="block" href="#">Terms</a>
+          </div>
+        </div>
+
+        <div class="text-sm text-slate-500">
+          © <span id="year"></span> CallWise — All rights reserved.
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // small UI
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

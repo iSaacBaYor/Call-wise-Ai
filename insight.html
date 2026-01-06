@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Insights - CallWise</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#6A4DFF',
+            primaryLight: '#ECE8FF',
+            dark: '#1A1A1F',
+            grayText: '#6F7585',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    .sidebar-section {
+      padding: 1rem 0;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    }
+    .sidebar-section:last-child {
+      border-bottom: none;
+    }
+    .sidebar-section-title {
+      padding: 0 1rem 0.5rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #6B7280;
+    }
+    .nav-item {
+      display: flex;
+      align-items: center;
+      padding: 0.75rem 1rem;
+      margin: 0.25rem 0.5rem;
+      border-radius: 0.5rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: #4B5563;
+      transition: all 0.2s ease;
+    }
+    .nav-item:hover {
+      background: rgba(106, 77, 255, 0.08);
+      color: #6A4DFF;
+    }
+    .nav-item i {
+      width: 1.5rem;
+      margin-right: 0.75rem;
+      text-align: center;
+      font-size: 1.1em;
+    }
+    .nav-item.active {
+      background: rgba(106, 77, 255, 0.1);
+      color: #6A4DFF;
+      font-weight: 500;
+    }
+    .nav-badge {
+      margin-left: auto;
+      background: rgba(106, 77, 255, 0.1);
+      color: #6A4DFF;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.15rem 0.5rem;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+
+<body class="bg-gray-50">
+  <div class="min-h-screen flex">
+    <!-- Sidebar -->
+    <aside class="w-64 bg-white border-r border-gray-100 shadow-sm flex flex-col h-screen sticky top-0">
+      <div class="p-4 flex-1 flex flex-col">
+        <!-- Logo -->
+        <div class="flex items-center space-x-3 mb-8 px-2">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-500 flex items-center justify-center shadow-md">
+            <i class="fas fa-phone-alt text-white text-lg"></i>
+          </div>
+          <span class="font-bold text-xl bg-gradient-to-r from-indigo-600 to-purple-500 bg-clip-text text-transparent">CallWise</span>
+        </div>
+        
+        <!-- Quick Actions -->
+        <div class="space-y-3 mb-6">
+          <button class="w-full flex items-center justify-center space-x-2 px-4 py-3 bg-gradient-to-r from-indigo-600 to-purple-500 hover:from-indigo-700 hover:to-purple-600 text-white font-medium rounded-xl shadow-md hover:shadow-lg transition-all duration-200">
+            <i class="fas fa-plus"></i>
+            <span>New Call</span>
+          </button>
+          <button class="w-full flex items-center justify-center space-x-2 px-4 py-3 border border-gray-200 hover:border-indigo-300 text-gray-700 hover:text-indigo-600 font-medium rounded-xl transition-all duration-200">
+            <i class="fas fa-search"></i>
+            <span>Search Calls</span>
+          </button>
+        </div>
+        
+        <!-- Main Navigation -->
+        <div class="space-y-1 flex-1">
+          <div class="sidebar-section">
+            <div class="sidebar-section-title">Navigation</div>
+            <a href="dashboard.html" class="nav-item">
+              <i class="fas fa-home"></i>
+              <span>Dashboard</span>
+            </a>
+            <a href="callhistory.html" class="nav-item">
+              <i class="fas fa-history"></i>
+              <span>Call History</span>
+              <span class="nav-badge">24</span>
+            </a>
+            <a href="insight.html" class="nav-item active">
+              <i class="fas fa-chart-pie"></i>
+              <span>Insights</span>
+            </a>
+            <a href="task.html" class="nav-item">
+              <i class="fas fa-tasks"></i>
+              <span>Tasks</span>
+              <span class="nav-badge">5</span>
+            </a>
+            <a href="document.html" class="nav-item">
+              <i class="fas fa-file-alt"></i>
+              <span>Documents</span>
+            </a>
+          </div>
+          
+          <div class="sidebar-section">
+            <div class="sidebar-section-title">Analytics</div>
+            <a href="#performance" class="nav-item">
+              <i class="fas fa-chart-line"></i>
+              <span>Performance</span>
+            </a>
+            <a href="#sentiment" class="nav-item">
+              <i class="fas fa-smile"></i>
+              <span>Sentiment</span>
+            </a>
+            <a href="#trends" class="nav-item">
+              <i class="fas fa-chart-bar"></i>
+              <span>Trends</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      
+      <!-- User Profile -->
+      <div class="p-4 border-t border-gray-100">
+        <div class="flex items-center space-x-3 p-2 rounded-lg hover:bg-gray-50 transition-colors">
+          <img src="https://randomuser.me/api/portraits/men/1.jpg" alt="User" class="w-10 h-10 rounded-xl object-cover">
+          <div class="flex-1 min-w-0">
+            <p class="text-sm font-medium text-gray-900 truncate">John Doe</p>
+            <p class="text-xs text-gray-500">Free Plan</p>
+          </div>
+          <button class="text-gray-400 hover:text-gray-600">
+            <i class="fas fa-ellipsis-v"></i>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+  <!-- Main Content -->
+  <div class="flex-1 flex flex-col overflow-hidden">
+    <!-- Top Bar -->
+    <header class="bg-white border-b border-gray-100 shadow-sm">
+      <div class="flex items-center justify-between p-4">
+        <div>
+          <h1 class="text-2xl font-bold text-gray-900">Insights Dashboard</h1>
+          <p class="text-sm text-gray-500">Track and analyze your call performance</p>
+        </div>
+        <div class="flex items-center space-x-4">
+          <div class="relative">
+            <input type="text" placeholder="Search insights..." class="pl-10 pr-4 py-2.5 border border-gray-200 rounded-xl focus:ring-2 focus:ring-indigo-200 focus:border-indigo-500 outline-none w-64 text-sm" style="background-color: #f9fafb;">
+            <i class="fas fa-search absolute left-3.5 top-3 text-gray-400"></i>
+          </div>
+          <button class="p-2 text-gray-500 hover:bg-gray-100 rounded-xl transition-colors">
+            <i class="fas fa-bell"></i>
+          </button>
+          <div class="w-px h-8 bg-gray-200"></div>
+          <button class="flex items-center space-x-2 text-sm text-gray-700 hover:bg-gray-100 px-3 py-2 rounded-lg">
+            <span>This Week</span>
+            <i class="fas fa-chevron-down text-xs"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+    
+    <main class="flex-1 overflow-y-auto p-6 bg-gray-50">
+      <div class="flex flex-col">
+        <div class="flex justify-between items-center mb-6">
+          <h1 class="text-2xl font-bold text-gray-800">Insights</h1>
+          <div class="flex space-x-4">
+            <div class="relative">
+              <input type="text" placeholder="Search insights..." class="pl-10 pr-4 py-2 border rounded-lg w-64 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <i class="fas fa-search absolute left-3 top-3 text-gray-400"></i>
+            </div>
+            <select class="border rounded-lg px-3 py-2 text-sm">
+              <option>This Week</option>
+              <option>Last Week</option>
+              <option>This Month</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Stats Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+          <!-- Total Calls -->
+          <div class="bg-white p-6 rounded-xl shadow-sm border">
+            <div class="flex justify-between items-start">
+              <div>
+                <p class="text-sm text-gray-500">Total Calls</p>
+                <p class="text-2xl font-bold mt-1">147</p>
+                <p class="text-xs text-green-600 mt-1">↑ 12% from last week</p>
+              </div>
+              <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center text-blue-600">
+                <i class="fas fa-phone-alt"></i>
+              </div>
+            </div>
+          </div>
+
+          <!-- Avg. Duration -->
+          <div class="bg-white p-6 rounded-xl shadow-sm border">
+            <div class="flex justify-between items-start">
+              <div>
+                <p class="text-sm text-gray-500">Avg. Duration</p>
+                <p class="text-2xl font-bold mt-1">14:32</p>
+                <p class="text-xs text-red-600 mt-1">↓ 1:24 from last week</p>
+              </div>
+              <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center text-green-600">
+                <i class="far fa-clock"></i>
+              </div>
+            </div>
+          </div>
+
+          <!-- CSAT Score -->
+          <div class="bg-white p-6 rounded-xl shadow-sm border">
+            <div class="flex justify-between items-start">
+              <div>
+                <p class="text-sm text-gray-500">CSAT Score</p>
+                <p class="text-2xl font-bold mt-1">4.8/5</p>
+                <p class="text-xs text-green-600 mt-1">↑ 0.3 from last week</p>
+              </div>
+              <div class="w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center text-yellow-600">
+                <i class="far fa-star"></i>
+              </div>
+            </div>
+          </div>
+
+          <!-- Calls Completed -->
+          <div class="bg-white p-6 rounded-xl shadow-sm border">
+            <div class="flex justify-between items-start">
+              <div>
+                <p class="text-sm text-gray-500">Calls Completed</p>
+                <p class="text-2xl font-bold mt-1">89%</p>
+                <p class="text-xs text-green-600 mt-1">↑ 5% from last week</p>
+              </div>
+              <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center text-purple-600">
+                <i class="fas fa-check-circle"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Charts Row -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+          <!-- Call Volume -->
+          <div class="bg-white p-6 rounded-xl shadow-sm border">
+            <div class="flex justify-between items-center mb-4">
+              <h3 class="font-medium">Call Volume</h3>
+              <select class="text-sm border rounded px-2 py-1">
+                <option>Weekly</option>
+                <option>Monthly</option>
+                <option>Quarterly</option>
+              </select>
+            </div>
+            <div class="h-64 bg-gray-50 rounded-lg flex items-center justify-center text-gray-400">
+              <p>Call Volume Chart</p>
+            </div>
+          </div>
+
+          <!-- Sentiment Analysis -->
+          <div class="bg-white p-6 rounded-xl shadow-sm border">
+            <div class="flex justify-between items-center mb-4">
+              <h3 class="font-medium">Sentiment Analysis</h3>
+              <select class="text-sm border rounded px-2 py-1">
+                <option>Last 7 Days</option>
+                <option>Last 30 Days</option>
+              </select>
+            </div>
+            <div class="h-64 bg-gray-50 rounded-lg flex items-center justify-center text-gray-400">
+              <p>Sentiment Analysis Chart</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="bg-white rounded-xl shadow-sm border overflow-hidden">
+          <div class="p-6 border-b">
+            <h3 class="font-medium">Recent Activity</h3>
+          </div>
+          <div class="divide-y">
+            <!-- Activity Item 1 -->
+            <div class="p-4 hover:bg-gray-50 cursor-pointer">
+              <div class="flex items-start">
+                <div class="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center text-green-600 mr-3">
+                  <i class="fas fa-phone-alt"></i>
+                </div>
+                <div class="flex-1">
+                  <div class="flex justify-between">
+                    <p class="font-medium">Call Completed</p>
+                    <span class="text-sm text-gray-500">2 min ago</span>
+                  </div>
+                  <p class="text-sm text-gray-600">Outbound call to Sarah Johnson (TechCorp)</p>
+                  <div class="flex items-center mt-1 text-xs text-gray-500">
+                    <span>Duration: 12:45</span>
+                    <span class="mx-2">•</span>
+                    <span>Status: <span class="text-green-600">Completed</span></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Activity Item 2 -->
+            <div class="p-4 hover:bg-gray-50 cursor-pointer">
+              <div class="flex items-start">
+                <div class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 mr-3">
+                  <i class="fas fa-file-alt"></i>
+                </div>
+                <div class="flex-1">
+                  <div class="flex justify-between">
+                    <p class="font-medium">Document Created</p>
+                    <span class="text-sm text-gray-500">1 hour ago</span>
+                  </div>
+                  <p class="text-sm text-gray-600">Project proposal for TechCorp</p>
+                  <div class="flex items-center mt-1 text-xs text-gray-500">
+                    <span>Type: PDF</span>
+                    <span class="mx-2">•</span>
+                    <span>Size: 2.4 MB</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Activity Item 3 -->
+            <div class="p-4 hover:bg-gray-50 cursor-pointer">
+              <div class="flex items-start">
+                <div class="w-10 h-10 rounded-full bg-purple-100 flex items-center justify-center text-purple-600 mr-3">
+                  <i class="fas fa-tasks"></i>
+                </div>
+                <div class="flex-1">
+                  <div class="flex justify-between">
+                    <p class="font-medium">Task Completed</p>
+                    <span class="text-sm text-gray-500">3 hours ago</span>
+                  </div>
+                  <p class="text-sm text-gray-600">Prepare Q2 financial report</p>
+                  <div class="flex items-center mt-1 text-xs text-gray-500">
+                    <span>Priority: <span class="text-red-600">High</span></span>
+                    <span class="mx-2">•</span>
+                    <span>Assigned to: You</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  
+  <script>
+    // Simple chart initialization (you can replace with actual chart library)
+    document.addEventListener('DOMContentLoaded', function() {
+      // Add any client-side interactivity here
+      const dateFilter = document.querySelector('.date-filter');
+      if (dateFilter) {
+        dateFilter.addEventListener('change', function() {
+          // Handle date filter change
+          console.log('Date filter changed to:', this.value);
+        });
+      }
+    });
+  </script>
+</body>
+</html>

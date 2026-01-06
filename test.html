@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CallWise — Voice AI</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <script src="components/navigation.js" defer></script>
+  <style>
+    .glass {
+      background: linear-gradient(180deg, rgba(255,255,255,0.45), rgba(255,255,255,0.25));
+      backdrop-filter: blur(8px);
+    }
+    .hero-gradient {
+      background: linear-gradient(135deg, #6A4DFF 0%, #8B5CF6 50%, #EC4899 100%);
+    }
+  </style>
+</head>
+<body class="bg-gray-50 text-slate-800 antialiased min-h-screen flex flex-col">
+  <!-- Navigation -->
+  <header class="bg-white shadow-sm sticky top-0 z-50">
+    <div class="container mx-auto px-4">
+      <div class="flex items-center justify-between h-16">
+        <!-- Logo -->
+        <a href="index.html" class="flex items-center space-x-2">
+          <div class="w-10 h-10 bg-gradient-to-br from-indigo-600 to-purple-500 rounded-lg flex items-center justify-center text-white font-semibold">
+            <i class="fas fa-phone-alt"></i>
+          </div>
+          <span class="text-xl font-bold bg-gradient-to-r from-indigo-600 to-purple-500 bg-clip-text text-transparent">CallWise</span>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center space-x-1">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="dashboard.html" class="nav-link">Dashboard</a>
+          <a href="callhistory.html" class="nav-link">Call History</a>
+          <a href="task.html" class="nav-link">Tasks</a>
+          <a href="document.html" class="nav-link">Documents</a>
+          <a href="insight.html" class="nav-link">Insights</a>
+          <a href="contact.html" class="nav-link">Contact</a>
+        </nav>
+
+        <!-- Auth Buttons -->
+        <div class="flex items-center space-x-3">
+          <a href="login.html" class="hidden md:inline-block btn btn-outline">Log in</a>
+          <a href="call.html" class="btn btn-primary inline-flex items-center gap-2">
+            Call Now <i class="fas fa-phone"></i>
+          </a>
+          <!-- Mobile menu button -->
+          <button id="mobile-menu-button" class="md:hidden p-2 rounded-md text-gray-500 hover:text-gray-600 hover:bg-gray-100 focus:outline-none" aria-expanded="false">
+            <i class="fas fa-bars text-xl"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile menu -->
+      <div id="mobile-menu" class="hidden md:hidden pb-4">
+        <div class="px-2 pt-2 space-y-1">
+          <a href="index.html" class="nav-link block w-full text-left">Home</a>
+          <a href="dashboard.html" class="nav-link block w-full text-left">Dashboard</a>
+          <a href="callhistory.html" class="nav-link block w-full text-left">Call History</a>
+          <a href="task.html" class="nav-link block w-full text-left">Tasks</a>
+          <a href="document.html" class="nav-link block w-full text-left">Documents</a>
+          <a href="insight.html" class="nav-link block w-full text-left">Insights</a>
+          <a href="contact.html" class="nav-link block w-full text-left">Contact</a>
+          <a href="login.html" class="btn btn-outline w-full mt-2 text-center">Log in</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-grow">
+    <!-- Hero Section -->
+    <section class="hero-gradient text-white py-16 md:py-24">
+      <div class="container mx-auto px-4">
+        <div class="max-w-4xl mx-auto text-center">
+          <h1 class="text-4xl md:text-5xl font-bold leading-tight mb-6">Your Voice, AI-Powered Results</h1>
+          <p class="text-xl md:text-2xl text-white/90 mb-8">Transform your calls into actionable insights with our AI-powered voice assistant</p>
+          <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <a href="call.html" class="btn bg-white text-indigo-600 hover:bg-gray-100 px-8 py-3 text-lg font-semibold">Start Free Call</a>
+            <a href="#features" class="btn bg-white/10 hover:bg-white/20 border border-white/20 px-8 py-3 text-lg font-semibold">Learn More</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-16 bg-white">
+      <div class="container mx-auto px-4">
+        <h2 class="text-3xl font-bold text-center mb-12">Powerful Features</h2>
+        <div class="grid md:grid-cols-3 gap-8">
+          <!-- Feature 1 -->
+          <div class="card p-6 text-center">
+            <div class="w-16 h-16 bg-indigo-100 rounded-full flex items-center justify-center mx-auto mb-4">
+              <i class="fas fa-robot text-2xl text-indigo-600"></i>
+            </div>
+            <h3 class="text-xl font-semibold mb-2">AI-Powered Calls</h3>
+            <p class="text-gray-600">Get real-time transcription and analysis of your calls with advanced AI.</p>
+          </div>
+          
+          <!-- Feature 2 -->
+          <div class="card p-6 text-center">
+            <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+              <i class="fas fa-chart-line text-2xl text-purple-600"></i>
+            </div>
+            <h3 class="text-xl font-semibold mb-2">Smart Insights</h3>
+            <p class="text-gray-600">Extract key information and action items from your conversations.</p>
+          </div>
+          
+          <!-- Feature 3 -->
+          <div class="card p-6 text-center">
+            <div class="w-16 h-16 bg-pink-100 rounded-full flex items-center justify-center mx-auto mb-4">
+              <i class="fas fa-tasks text-2xl text-pink-600"></i>
+            </div>
+            <h3 class="text-xl font-semibold mb-2">Task Management</h3>
+            <p class="text-gray-600">Create and manage tasks directly from your call notes.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="py-16 bg-gray-50">
+      <div class="container mx-auto px-4">
+        <h2 class="text-3xl font-bold text-center mb-12">How It Works</h2>
+        <div class="grid md:grid-cols-3 gap-8">
+          <!-- Step 1 -->
+          <div class="text-center">
+            <div class="w-12 h-12 bg-indigo-100 rounded-full flex items-center justify-center mx-auto mb-4 text-indigo-600 font-bold text-xl">1</div>
+            <h3 class="text-xl font-semibold mb-2">Start a Call</h3>
+            <p class="text-gray-600">Initiate a call through our platform or connect your existing phone number.</p>
+          </div>
+          
+          <!-- Step 2 -->
+          <div class="text-center">
+            <div class="w-12 h-12 bg-indigo-100 rounded-full flex items-center justify-center mx-auto mb-4 text-indigo-600 font-bold text-xl">2</div>
+            <h3 class="text-xl font-semibold mb-2">Talk Naturally</h3>
+            <p class="text-gray-600">Have your conversation - our AI listens and processes in real-time.</p>
+          </div>
+          
+          <!-- Step 3 -->
+          <div class="text-center">
+            <div class="w-12 h-12 bg-indigo-100 rounded-full flex items-center justify-center mx-auto mb-4 text-indigo-600 font-bold text-xl">3</div>
+            <h3 class="text-xl font-semibold mb-2">Get Insights</h3>
+            <p class="text-gray-600">Receive a detailed summary, action items, and insights after your call.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-16 bg-indigo-600 text-white">
+      <div class="container mx-auto px-4 text-center">
+        <h2 class="text-3xl font-bold mb-4">Ready to Transform Your Calls?</h2>
+        <p class="text-xl mb-8 max-w-2xl mx-auto">Join thousands of professionals who are already using CallWise to be more productive.</p>
+        <a href="signup.html" class="btn bg-white text-indigo-600 hover:bg-gray-100 px-8 py-3 text-lg font-semibold inline-block">Get Started for Free</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-white border-t">
+    <div class="container mx-auto px-4 py-8">
+      <div class="flex flex-col md:flex-row justify-between items-center">
+        <div class="mb-4 md:mb-0">
+          <div class="flex items-center space-x-2">
+            <div class="w-8 h-8 bg-gradient-to-br from-indigo-600 to-purple-500 rounded-lg flex items-center justify-center text-white">
+              <i class="fas fa-phone-alt text-sm"></i>
+            </div>
+            <span class="text-lg font-bold">CallWise</span>
+          </div>
+          <p class="text-sm text-gray-500 mt-2">AI-powered voice assistance for everyone</p>
+        </div>
+        <div class="flex space-x-6">
+          <a href="#" class="text-gray-500 hover:text-indigo-600"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="text-gray-500 hover:text-indigo-600"><i class="fab fa-linkedin"></i></a>
+          <a href="#" class="text-gray-500 hover:text-indigo-600"><i class="fab fa-github"></i></a>
+        </div>
+      </div>
+      <div class="border-t border-gray-200 mt-8 pt-8 text-sm text-gray-500 text-center">
+        &copy; 2023 CallWise. All rights reserved.
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

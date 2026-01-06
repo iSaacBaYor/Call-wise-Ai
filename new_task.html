@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>New Task</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-50 min-h-screen">
+
+  <!-- Top Bar -->
+  <header class="bg-white shadow-sm p-4 flex items-center justify-between">
+    <h1 class="text-xl font-semibold text-gray-800">New Task</h1>
+    <button class="px-4 py-2 bg-gray-100 text-gray-600 rounded-xl hover:bg-gray-200">
+      Cancel
+    </button>
+  </header>
+
+  <!-- Main Content -->
+  <div class="p-6 space-y-6">
+
+    <!-- Task Title -->
+    <div>
+      <label class="block text-sm text-gray-600 mb-1">Task Title</label>
+      <input 
+        type="text" 
+        placeholder="Enter task title" 
+        class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-purple-500 focus:outline-none"
+      />
+    </div>
+
+    <!-- Task Description -->
+    <div>
+      <label class="block text-sm text-gray-600 mb-1">Description (optional)</label>
+      <textarea 
+        rows="4"
+        placeholder="Describe this task…" 
+        class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-purple-500 focus:outline-none"
+      ></textarea>
+    </div>
+
+    <!-- Due Date -->
+    <div>
+      <label class="block text-sm text-gray-600 mb-1">Due Date</label>
+      <input 
+        type="date" 
+        class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-purple-500 focus:outline-none"
+      />
+    </div>
+
+    <!-- Priority -->
+    <div>
+      <label class="block text-sm text-gray-600 mb-1">Priority</label>
+      <select 
+        class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-purple-500 focus:outline-none"
+      >
+        <option>Low</option>
+        <option>Medium</option>
+        <option>High</option>
+      </select>
+    </div>
+
+    <!-- Assign To -->
+    <div>
+      <label class="block text-sm text-gray-600 mb-1">Assign To</label>
+      <select 
+        class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-purple-500 focus:outline-none"
+      >
+        <option>Myself</option>
+        <option>Team Member 1</option>
+        <option>Team Member 2</option>
+      </select>
+    </div>
+
+    <!-- File Attachment -->
+    <div>
+      <label class="block text-sm text-gray-600 mb-1">Attachment (optional)</label>
+
+      <label class="flex flex-col items-center justify-center w-full h-32 border-2 border-dashed border-gray-300 rounded-xl cursor-pointer hover:bg-gray-100">
+        <div class="flex flex-col items-center">
+          <svg class="w-8 h-8 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+              d="M7 16a4 4 0 0 1 4-4h1a4 4 0 1 1 0 8H9a4 4 0 0 1-2-7.5m0 0V8a4 4 0 0 1 8 0v4" />
+          </svg>
+          <p class="text-gray-500 text-sm mt-2">Upload File</p>
+        </div>
+        <input type="file" class="hidden">
+      </label>
+    </div>
+
+    <!-- Submit Button -->
+    <button class="w-full py-3 bg-purple-600 text-white text-lg rounded-xl hover:bg-purple-700">
+      Create Task
+    </button>
+
+  </div>
+
+</body>
+</html>

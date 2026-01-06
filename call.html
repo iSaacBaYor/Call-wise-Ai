@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <title>Call in Progress – CallWise</title>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: "#6A4DFF",
+            primaryLight: "#ECE8FF",
+            dark: "#1A1A1F",
+            grayText: "#6F7585",
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    .waveform {
+      background: linear-gradient(90deg, #6A4DFF 0%, #A78BFA 100%);
+      height: 100%;
+      width: 100%;
+      border-radius: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .waveform::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(90deg, 
+        transparent 0%, 
+        rgba(255,255,255,0.1) 50%, 
+        transparent 100%);
+      animation: shimmer 2s infinite;
+    }
+    
+    @keyframes shimmer {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+    
+    .pulse-animation {
+      animation: pulse 2s infinite;
+    }
+    
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(106, 77, 255, 0.7); }
+      70% { box-shadow: 0 0 0 15px rgba(106, 77, 255, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(106, 77, 255, 0); }
+    }
+  </style>
+</head>
+
+<body class="bg-gray-900 text-white min-h-screen flex flex-col">
+  <div class="flex flex-1 overflow-hidden">
+    <!-- Main Call Area -->
+    <div class="flex-1 flex flex-col">
+      <!-- Top Bar -->
+      <div class="p-4 flex justify-between items-center bg-gray-800/50">
+        <div class="flex items-center space-x-4">
+          <button class="text-gray-300 hover:text-white">
+            <i class="fas fa-chevron-down"></i>
+          </button>
+          <h1 class="text-lg font-semibold">Call with Sarah Johnson</h1>
+        </div>
+        <div class="flex items-center space-x-4">
+          <button class="text-gray-300 hover:text-white">
+            <i class="fas fa-cog"></i>
+          </button>
+          <button class="text-gray-300 hover:text-white">
+            <i class="fas fa-ellipsis-v"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Video/Audio Feed -->
+      <div class="flex-1 flex flex-col items-center justify-center p-8 relative">
+        <!-- Contact Video (or placeholder) -->
+        <div class="relative w-64 h-64 rounded-2xl overflow-hidden bg-gray-800 mb-6">
+          <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Sarah Johnson" class="w-full h-full object-cover">
+          <div class="absolute inset-0 bg-black/30 flex items-center justify-center">
+            <div class="text-center">
+              <p class="text-xl font-semibold">Sarah Johnson</p>
+              <p class="text-sm text-gray-300">VP of Sales, TechCorp</p>
+              <p class="text-xs text-gray-400 mt-2">Video paused</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Call Status -->
+        <div class="text-center mb-8">
+          <div class="text-2xl font-medium mb-1" id="callTimer">00:00</div>
+          <div class="text-gray-400 flex items-center justify-center space-x-2">
+            <span class="w-2 h-2 rounded-full bg-green-500"></span>
+            <span>Connected</span>
+          </div>
+        </div>
+
+        <!-- Call Controls -->
+        <div class="flex items-center justify-center space-x-6 mb-8">
+          <button class="call-control" title="Mute">
+            <i class="fas fa-microphone text-xl"></i>
+          </button>
+          <button class="call-control" title="Keypad">
+            <i class="fas fa-dialpad text-xl"></i>
+          </button>
+          <button class="call-control" title="Hold">
+            <i class="fas fa-pause text-xl"></i>
+          </button>
+          <button class="call-control" title="Transfer">
+            <i class="fas fa-exchange-alt text-xl"></i>
+          </button>
+          <button class="call-control" title="Record">
+            <i class="fas fa-circle text-xl text-red-500"></i>
+          </button>
+        </div>
+
+        <!-- Advanced Controls -->
+        <div class="flex items-center justify-center space-x-8 mb-8">
+          <button class="flex flex-col items-center group">
+            <div class="w-12 h-12 rounded-full bg-gray-700 flex items-center justify-center group-hover:bg-gray-600 transition-colors">
+              <i class="fas fa-comment-alt text-lg"></i>
+            </div>
+            <span class="text-xs mt-2 text-gray-400">Chat</span>
+          </button>
+          <button class="flex flex-col items-center group">
+            <div class="w-12 h-12 rounded-full bg-gray-700 flex items-center justify-center group-hover:bg-gray-600 transition-colors">
+              <i class="fas fa-users text-lg"></i>
+            </div>
+            <span class="text-xs mt-2 text-gray-400">Participants (1)</span>
+          </button>
+          <button class="flex flex-col items-center group">
+            <div class="w-12 h-12 rounded-full bg-gray-700 flex items-center justify-center group-hover:bg-gray-600 transition-colors">
+              <i class="fas fa-share text-lg"></i>
+            </div>
+            <span class="text-xs mt-2 text-gray-400">Share Screen</span>
+          </button>
+        </div>
+
+        <!-- Call Actions -->
+        <div class="flex items-center justify-center space-x-6">
+          <button class="w-14 h-14 rounded-full bg-gray-700 hover:bg-gray-600 flex items-center justify-center transition-colors">
+            <i class="fas fa-phone-rotary text-2xl"></i>
+          </button>
+          <button id="endCall" class="w-20 h-20 rounded-full bg-red-500 hover:bg-red-600 flex items-center justify-center transform hover:scale-105 transition-all">
+            <i class="fas fa-phone-slash text-2xl"></i>
+          </button>
+          <button class="w-14 h-14 rounded-full bg-gray-700 hover:bg-gray-600 flex items-center justify-center transition-colors">
+            <i class="fas fa-volume-up text-2xl"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Bottom Bar -->
+      <div class="p-4 bg-gray-800/50 border-t border-gray-700 flex justify-between items-center">
+        <div class="text-sm text-gray-400">
+          <span>Call quality: <span class="text-green-400">Excellent</span></span>
+        </div>
+        <div class="flex items-center space-x-4">
+          <button class="text-gray-400 hover:text-white">
+            <i class="fas fa-expand"></i>
+          </button>
+          <button class="text-gray-400 hover:text-white">
+            <i class="fas fa-cog"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Sidebar -->
+    <div class="w-80 bg-gray-800/80 border-l border-gray-700 flex flex-col">
+      <div class="p-4 border-b border-gray-700">
+        <h2 class="font-medium">Call Details</h2>
+      </div>
+      
+      <div class="p-4 border-b border-gray-700">
+        <div class="flex items-start space-x-3">
+          <div class="w-12 h-12 rounded-full bg-indigo-600 flex-shrink-0 flex items-center justify-center">
+            <i class="fas fa-phone-alt text-white"></i>
+          </div>
+          <div>
+            <h3 class="font-medium">Call Information</h3>
+            <p class="text-sm text-gray-400">+1 (555) 123-4567</p>
+            <p class="text-xs text-gray-500">Mobile • United States</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="p-4 border-b border-gray-700">
+        <h3 class="text-sm font-medium mb-2 text-gray-300">Call Notes</h3>
+        <div class="bg-gray-700/50 rounded-lg p-3 text-sm text-gray-300">
+          <p>Follow up about Q2 partnership opportunities and pricing discussion.</p>
+          <p class="text-xs text-gray-500 mt-2">Last updated: Today, 2:45 PM</p>
+        </div>
+        <button class="mt-2 text-xs text-indigo-400 hover:text-indigo-300 flex items-center">
+          <i class="fas fa-plus mr-1"></i> Add Note
+        </button>
+      </div>
+      
+      <div class="p-4 border-b border-gray-700">
+        <h3 class="text-sm font-medium mb-2 text-gray-300">Quick Actions</h3>
+        <div class="space-y-2">
+          <button class="w-full flex items-center justify-between p-2 rounded-lg hover:bg-gray-700/50">
+            <span class="text-sm">Schedule Follow-up</span>
+            <i class="fas fa-chevron-right text-xs text-gray-500"></i>
+          </button>
+          <button class="w-full flex items-center justify-between p-2 rounded-lg hover:bg-gray-700/50">
+            <span class="text-sm">Send Email</span>
+            <i class="fas fa-chevron-right text-xs text-gray-500"></i>
+          </button>
+          <button class="w-full flex items-center justify-between p-2 rounded-lg hover:bg-gray-700/50">
+            <span class="text-sm">Create Task</span>
+            <i class="fas fa-chevron-right text-xs text-gray-500"></i>
+          </button>
+        </div>
+      </div>
+      
+      <div class="p-4">
+        <h3 class="text-sm font-medium mb-2 text-gray-300">Call Recording</h3>
+        <div class="bg-gray-700/50 rounded-lg p-3">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs text-gray-400">Recording in progress</span>
+            <span class="text-xs bg-red-500 text-white px-2 py-0.5 rounded-full">LIVE</span>
+          </div>
+          <div class="w-full bg-gray-600 rounded-full h-1.5 mb-2">
+            <div class="bg-red-500 h-1.5 rounded-full" style="width: 45%"></div>
+          </div>
+          <div class="flex justify-between text-xs text-gray-400">
+            <span>00:45</span>
+            <span>05:00</span>
+          </div>
+          <div class="flex justify-center mt-3 space-x-4">
+            <button class="text-white bg-red-500 hover:bg-red-600 rounded-full w-8 h-8 flex items-center justify-center">
+              <i class="fas fa-stop text-xs"></i>
+            </button>
+            <button class="text-white bg-gray-600 hover:bg-gray-500 rounded-full w-8 h-8 flex items-center justify-center">
+              <i class="fas fa-pause text-xs"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Call Timer
+    let seconds = 0;
+    let callActive = true;
+    
+    const timer = setInterval(() => {
+      if (!callActive) return;
+      seconds++;
+      const mins = String(Math.floor(seconds / 60)).padStart(2, '0');
+      const secs = String(seconds % 60).padStart(2, '0');
+      document.getElementById("callTimer").innerText = `${mins}:${secs}`;
+    }, 1000);
+    
+    // End Call Button
+    document.getElementById('endCall').addEventListener('click', function() {
+      callActive = false;
+      clearInterval(timer);
+      // Add call end animation
+      this.innerHTML = '<i class="fas fa-check"></i>';
+      this.classList.remove('bg-red-500', 'hover:bg-red-600');
+      this.classList.add('bg-green-500', 'hover:bg-green-600');
+      
+      // Show call ended message
+      setTimeout(() => {
+        window.location.href = 'contact.html';
+      }, 1000);
+    });
+    
+    // Toggle mute button
+    const muteButtons = document.querySelectorAll('.call-control');
+    muteButtons.forEach(button => {
+      button.addEventListener('click', function() {
+        this.classList.toggle('bg-indigo-600');
+        this.classList.toggle('text-white');
+      });
+    });
+  </script>
+</body>
+</html>

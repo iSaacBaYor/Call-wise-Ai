@@ -1,0 +1,84 @@
+/* Base styles */
+:root {
+  --primary: #6A4DFF;
+  --primary-light: #ECE8FF;
+  --dark: #1A1A1F;
+  --gray-text: #6F7585;
+  --border-color: #E5E7EB;
+  --card-bg: #FFFFFF;
+  --page-bg: #F9FAFB;
+}
+
+/* Responsive container */
+.container {
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+@media (min-width: 640px) {
+  .container {
+    max-width: 640px;
+  }
+}
+
+@media (min-width: 768px) {
+  .container {
+    max-width: 768px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .container {
+    max-width: 1024px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .container {
+    max-width: 1280px;
+  }
+}
+
+/* Navigation */
+.nav-link {
+  @apply px-4 py-2 rounded-lg transition-colors duration-200 text-gray-600 hover:bg-gray-100 hover:text-gray-900;
+}
+
+.nav-link.active {
+  @apply bg-indigo-50 text-indigo-600 font-medium;
+}
+
+/* Buttons */
+.btn {
+  @apply px-4 py-2 rounded-lg transition-colors duration-200 font-medium;
+}
+
+.btn-primary {
+  @apply bg-indigo-600 text-white hover:bg-indigo-700;
+}
+
+.btn-outline {
+  @apply border border-gray-300 text-gray-700 hover:bg-gray-50;
+}
+
+/* Cards */
+.card {
+  @apply bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden;
+}
+
+/* Forms */
+.form-input {
+  @apply w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition duration-200;
+}
+
+/* Utilities */
+.hide-mobile {
+  @apply hidden md:block;
+}
+
+.hide-desktop {
+  @apply md:hidden;
+}

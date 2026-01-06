@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CallAI Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-50">
+
+  <!-- Main Container -->
+  <div class="flex h-screen">
+
+    <!-- Sidebar -->
+    <aside class="w-64 bg-white border-r flex flex-col">
+      <div class="p-6 flex items-center space-x-2">
+        <span class="w-8 h-8 bg-indigo-600 rounded-xl"></span>
+        <h1 class="text-xl font-semibold text-gray-800">CallAI</h1>
+      </div>
+
+      <nav class="mt-4 flex-1">
+        <ul class="space-y-1 text-gray-600">
+          <li><a href="dashboard.html" class="block px-6 py-3 bg-indigo-50 text-indigo-600 font-medium">Dashboard</a></li>
+          <li><a href="contact.html" class="block px-6 py-3 hover:bg-gray-100">Contacts</a></li>
+          <li><a href="callhistory.html" class="block px-6 py-3 hover:bg-gray-100">Call History</a></li>
+          <li><a href="document.html" class="block px-6 py-3 hover:bg-gray-100">Documents</a></li>
+          <li><a href="task.html" class="block px-6 py-3 hover:bg-gray-100">Tasks</a></li>
+          <li><a href="insight.html" class="block px-6 py-3 hover:bg-gray-100">Insights</a></li>
+        </ul>
+      </nav>
+
+      <div class="p-4 border-t">
+        <div class="flex items-center space-x-3">
+          <div class="w-10 h-10 bg-gray-200 rounded-full"></div>
+          <div>
+            <p class="text-sm font-medium">John Miller</p>
+            <p class="text-xs text-gray-500">john@callwise.ai</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Dashboard Content -->
+    <main class="flex-1 flex flex-col">
+      
+      <!-- Top Bar -->
+      <header class="h-16 border-b bg-white flex items-center justify-between px-8">
+        <div>
+          <h2 class="text-xl font-semibold text-gray-800">Dashboard</h2>
+          <p class="text-sm text-gray-500">Welcome back, John</p>
+        </div>
+       <a href="call.html"
+   class="bg-indigo-600 text-white px-4 py-2 rounded-lg shadow hover:bg-indigo-700 inline-block">
+    Call Now
+</a>
+
+      </header>
+
+      <!-- Content Scroll Container -->
+      <div class="p-8 space-y-8 overflow-y-auto">
+
+        <!-- Action Buttons -->
+        <div class="grid grid-cols-4 gap-4">
+          <div class="bg-indigo-500 text-white p-6 rounded-xl shadow cursor-pointer">
+            <h3 class="font-semibold text-lg">Call the AI</h3>
+            <p class="text-sm opacity-90 mt-1">+1 (555) 123-4567</p>
+          </div>
+          <a href="createdoc.html" class="block">
+  <div class="bg-purple-500 text-white p-6 rounded-xl shadow cursor-pointer">
+      <h3 class="font-semibold text-lg">Create Document</h3>
+      <p class="text-sm opacity-90 mt-1">By voice command</p>
+  </div>
+</a>
+
+          <div class="bg-pink-500 text-white p-6 rounded-xl shadow cursor-pointer">
+            <h3 class="font-semibold text-lg">Ask Question</h3>
+            <p class="text-sm opacity-90 mt-1">Get instant answers</p>
+          </div>
+          <div class="bg-orange-400 text-white p-6 rounded-xl shadow cursor-pointer">
+            <h3 class="font-semibold text-lg">Review Tasks</h3>
+            <p class="text-sm opacity-90 mt-1">3 pending items</p>
+          </div>
+        </div>
+
+        <!-- Main Section Grid -->
+        <div class="grid grid-cols-3 gap-6">
+
+          <!-- Recent Calls (left side) -->
+          <div class="col-span-2 space-y-4">
+
+            <div class="flex justify-between items-center">
+              <h3 class="text-lg font-semibold text-gray-800">Recent Calls</h3>
+              <a class="text-indigo-600 text-sm cursor-pointer">View All</a>
+            </div>
+
+            <!-- Call Card -->
+            <div class="bg-white border rounded-xl p-5 shadow-sm">
+              <div class="flex justify-between">
+                <h4 class="font-medium text-gray-800">Business Strategy Call</h4>
+                <span class="text-green-600 bg-green-100 px-2 py-1 text-xs rounded">Completed</span>
+              </div>
+              <p class="text-sm text-gray-500 mt-1">Today • 12 min</p>
+              <p class="text-sm text-gray-700 mt-3">Discussed Q4 marketing strategy, budget allocation, and team plans.</p>
+              <a class="text-indigo-600 mt-3 inline-block text-sm cursor-pointer">View Full Results →</a>
+            </div>
+
+            <div class="bg-white border rounded-xl p-5 shadow-sm">
+              <div class="flex justify-between">
+                <h4 class="font-medium text-gray-800">Client Meeting Notes</h4>
+                <span class="text-green-600 bg-green-100 px-2 py-1 text-xs rounded">Completed</span>
+              </div>
+              <p class="text-sm text-gray-500 mt-1">Yesterday • 8 min</p>
+              <p class="text-sm text-gray-700 mt-3">Captured product roadmap and delivery timeline.</p>
+              <a class="text-indigo-600 mt-3 inline-block text-sm cursor-pointer">View Full Results →</a>
+            </div>
+
+            <div class="bg-white border rounded-xl p-5 shadow-sm">
+              <div class="flex justify-between">
+                <h4 class="font-medium text-gray-800">Research Request</h4>
+                <span class="text-green-600 bg-green-100 px-2 py-1 text-xs rounded">Completed</span>
+              </div>
+              <p class="text-sm text-gray-500 mt-1">2 days ago • 5 min</p>
+              <p class="text-sm text-gray-700 mt-3">Requested market research on AI voice assistants.</p>
+              <a class="text-indigo-600 mt-3 inline-block text-sm cursor-pointer">View Full Results →</a>
+            </div>
+
+            <!-- Latest Outputs -->
+            <div class="flex justify-between items-center mt-8">
+              <h3 class="text-lg font-semibold text-gray-800">Latest Outputs</h3>
+              <a class="text-indigo-600 text-sm cursor-pointer">View All</a>
+            </div>
+
+            <div class="grid grid-cols-3 gap-4">
+              <div class="bg-white border rounded-xl p-4 shadow-sm">
+                <p class="font-medium">Q4 Marketing Strategy</p>
+                <p class="text-xs text-gray-500">Document • Today</p>
+                <button class="mt-2 text-indigo-600 text-sm">Open</button>
+              </div>
+              <div class="bg-white border rounded-xl p-4 shadow-sm">
+                <p class="font-medium">Meeting Summary</p>
+                <p class="text-xs text-gray-500">Summary • Yesterday</p>
+                <button class="mt-2 text-indigo-600 text-sm">Open</button>
+              </div>
+              <div class="bg-white border rounded-xl p-4 shadow-sm">
+                <p class="font-medium">Client Call Notes</p>
+                <p class="text-xs text-gray-500">Notes • 3 days ago</p>
+                <button class="mt-2 text-indigo-600 text-sm">Open</button>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Right Sidebar -->
+          <div class="space-y-6">
+
+            <!-- Tasks -->
+            <div class="bg-white border rounded-xl p-5 shadow-sm">
+              <div class="flex justify-between">
+                <h3 class="font-semibold text-gray-800">Tasks</h3>
+                <span class="text-xs text-indigo-600">3 Pending</span>
+              </div>
+
+              <ul class="mt-4 space-y-3 text-sm text-gray-700">
+                <li class="flex items-center">
+                  <input type="checkbox" class="mr-3" />
+                  Review budget proposal
+                </li>
+                <li class="flex items-center">
+                  <input type="checkbox" class="mr-3" />
+                  Follow up with TechCorp
+                </li>
+                <li class="flex items-center">
+                  <input type="checkbox" class="mr-3" />
+                  Schedule team meeting
+                </li>
+              </ul>
+
+              <button class="text-indigo-600 text-sm mt-3">View All Tasks</button>
+            </div>
+
+            <!-- Stats -->
+            <div class="bg-gradient-to-br from-indigo-500 to-purple-600 text-white p-6 rounded-xl shadow">
+              <h3 class="text-lg font-semibold">This Month</h3>
+              <p class="mt-4 text-sm">Total Calls</p>
+              <p class="text-3xl font-bold">47</p>
+              <p class="mt-4 text-sm">Documents</p>
+              <p class="text-3xl font-bold">32</p>
+              <p class="mt-4 text-sm">Tasks Completed</p>
+              <p class="text-3xl font-bold">28</p>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+    </main>
+
+  </div>
+
+</body>
+</html>

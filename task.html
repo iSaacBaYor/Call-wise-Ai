@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tasks - CallAI</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+
+<body class="bg-gray-50">
+  <!-- Main Container -->
+  <div class="flex h-screen">
+    <!-- Sidebar -->
+    <aside class="w-64 bg-white border-r flex flex-col">
+      <div class="p-6 flex items-center space-x-2">
+        <span class="w-8 h-8 bg-indigo-600 rounded-xl"></span>
+        <h1 class="text-xl font-semibold text-gray-800">CallAI</h1>
+      </div>
+
+      <nav class="mt-4 flex-1">
+        <ul class="space-y-1 text-gray-600">
+          <li class="px-6 py-3 hover:bg-gray-100 cursor-pointer">Dashboard</li>
+          <li class="px-6 py-3 hover:bg-gray-100 cursor-pointer">Contacts</li>
+          <li class="px-6 py-3 hover:bg-gray-100 cursor-pointer">Call History</li>
+          <li class="px-6 py-3 hover:bg-gray-100 cursor-pointer">Documents</li>
+          <li class="px-6 py-3 bg-indigo-50 text-indigo-600 font-medium">Tasks</li>
+          <li class="px-6 py-3 hover:bg-gray-100 cursor-pointer">Insights</li>
+        </ul>
+      </nav>
+
+      <div class="p-4 border-t">
+        <div class="flex items-center space-x-3">
+          <div class="w-10 h-10 bg-gray-200 rounded-full"></div>
+          <div>
+            <p class="text-sm font-medium">John Miller</p>
+            <p class="text-xs text-gray-500">john@callwise.ai</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col overflow-hidden">
+      <!-- Top Bar -->
+      <header class="h-16 border-b bg-white flex items-center justify-between px-8">
+        <h2 class="text-xl font-semibold text-gray-800">Tasks</h2>
+        <div class="flex items-center space-x-4">
+          <div class="relative">
+            <input type="text" placeholder="Search tasks..." class="pl-10 pr-4 py-2 border rounded-lg w-64 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <i class="fas fa-search absolute left-3 top-3 text-gray-400"></i>
+          </div>
+          <a href="new_task.html"
+   class="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 flex items-center gap-2 inline-flex">
+    <i class="fas fa-plus"></i>
+    New Task
+</a>
+
+        </div>
+      </header>
+
+      <!-- Content Area -->
+      <div class="flex-1 overflow-y-auto p-8">
+        <!-- Filter Buttons -->
+        <div class="flex space-x-2 mb-8">
+          <button class="px-4 py-2 rounded-lg bg-indigo-600 text-white text-sm font-medium">All Tasks</button>
+          <button class="px-4 py-2 rounded-lg bg-gray-200 text-gray-700 text-sm font-medium hover:bg-gray-300">Pending</button>
+          <button class="px-4 py-2 rounded-lg bg-gray-200 text-gray-700 text-sm font-medium hover:bg-gray-300">Completed</button>
+          <button class="px-4 py-2 rounded-lg bg-gray-200 text-gray-700 text-sm font-medium hover:bg-gray-300">Overdue</button>
+          <button class="px-4 py-2 rounded-lg bg-gray-200 text-gray-700 text-sm font-medium hover:bg-gray-300">High Priority</button>
+        </div>
+
+        <!-- Tasks Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Task Card 1 -->
+          <div class="bg-white border rounded-xl p-5 hover:shadow-md transition-shadow">
+            <div class="flex justify-between items-start mb-3">
+              <h3 class="font-medium">Prepare Q2 Financial Report</h3>
+              <div class="flex space-x-2">
+                <button class="text-gray-400 hover:text-yellow-500">
+                  <i class="far fa-star"></i>
+                </button>
+                <button class="text-gray-400 hover:text-gray-600">
+                  <i class="fas fa-ellipsis-v"></i>
+                </button>
+              </div>
+            </div>
+            <p class="text-sm text-gray-600 mb-4">Compile and analyze financial data for Q2 and prepare the quarterly report for stakeholders.</p>
+            <div class="flex items-center justify-between text-sm">
+              <div class="flex items-center space-x-2">
+                <span class="w-2 h-2 bg-red-500 rounded-full"></span>
+                <span class="text-gray-600">High Priority</span>
+              </div>
+              <span class="text-gray-500">Due: Jun 30</span>
+            </div>
+            <div class="mt-4 pt-4 border-t flex items-center justify-between">
+              <div class="flex -space-x-2">
+                <div class="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 text-sm font-medium">JD</div>
+                <div class="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center text-green-600 text-sm font-medium">SM</div>
+              </div>
+              <span class="text-xs text-gray-500">2 days left</span>
+            </div>
+          </div>
+
+          <!-- Task Card 2 -->
+          <div class="bg-white border rounded-xl p-5 hover:shadow-md transition-shadow">
+            <div class="flex justify-between items-start mb-3">
+              <h3 class="font-medium">Schedule Team Meeting</h3>
+              <div class="flex space-x-2">
+                <button class="text-yellow-500">
+                  <i class="fas fa-star"></i>
+                </button>
+                <button class="text-gray-400 hover:text-gray-600">
+                  <i class="fas fa-ellipsis-v"></i>
+                </button>
+              </div>
+            </div>
+            <p class="text-sm text-gray-600 mb-4">Coordinate with team members to schedule the next sprint planning meeting.</p>
+            <div class="flex items-center justify-between text-sm">
+              <div class="flex items-center space-x-2">
+                <span class="w-2 h-2 bg-yellow-500 rounded-full"></span>
+                <span class="text-gray-600">Medium Priority</span>
+              </div>
+              <span class="text-gray-500">Due: Jun 28</span>
+            </div>
+            <div class="mt-4 pt-4 border-t flex items-center justify-between">
+              <div class="flex -space-x-2">
+                <div class="w-8 h-8 rounded-full bg-purple-100 flex items-center justify-center text-purple-600 text-sm font-medium">AK</div>
+              </div>
+              <span class="text-xs text-gray-500">Tomorrow</span>
+            </div>
+          </div>
+
+          <!-- Task Card 3 -->
+          <div class="bg-white border rounded-xl p-5 hover:shadow-md transition-shadow">
+            <div class="flex justify-between items-start mb-3">
+              <h3 class="font-medium">Update Project Timeline</h3>
+              <div class="flex space-x-2">
+                <button class="text-gray-400 hover:text-yellow-500">
+                  <i class="far fa-star"></i>
+                </button>
+                <button class="text-gray-400 hover:text-gray-600">
+                  <i class="fas fa-ellipsis-v"></i>
+                </button>
+              </div>
+            </div>
+            <p class="text-sm text-gray-600 mb-4">Revise the project timeline based on client feedback and team capacity.</p>
+            <div class="flex items-center justify-between text-sm">
+              <div class="flex items-center space-x-2">
+                <span class="w-2 h-2 bg-blue-500 rounded-full"></span>
+                <span class="text-gray-600">Low Priority</span>
+              </div>
+              <span class="text-gray-500">Due: Jul 2</span>
+            </div>
+            <div class="mt-4 pt-4 border-t flex items-center justify-between">
+              <div class="flex -space-x-2">
+                <div class="w-8 h-8 rounded-full bg-pink-100 flex items-center justify-center text-pink-600 text-sm font-medium">TM</div>
+                <div class="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center text-green-600 text-sm font-medium">SM</div>
+                <div class="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 text-sm font-medium">+2</div>
+              </div>
+              <span class="text-xs text-gray-500">4 days left</span>
+            </div>
+          </div>
+
+          <!-- Task Card 4 -->
+          <div class="bg-white border rounded-xl p-5 hover:shadow-md transition-shadow">
+            <div class="flex justify-between items-start mb-3">
+              <h3 class="font-medium">Review Marketing Materials</h3>
+              <div class="flex space-x-2">
+                <button class="text-gray-400 hover:text-yellow-500">
+                  <i class="far fa-star"></i>
+                </button>
+                <button class="text-gray-400 hover:text-gray-600">
+                  <i class="fas fa-ellipsis-v"></i>
+                </button>
+              </div>
+            </div>
+            <p class="text-sm text-gray-600 mb-4">Review and provide feedback on the new marketing campaign materials.</p>
+            <div class="flex items-center justify-between text-sm">
+              <div class="flex items-center space-x-2">
+                <span class="w-2 h-2 bg-yellow-500 rounded-full"></span>
+                <span class="text-gray-600">Medium Priority</span>
+              </div>
+              <span class="text-gray-500">Due: Jun 29</span>
+            </div>
+            <div class="mt-4 pt-4 border-t flex items-center justify-between">
+              <div class="flex -space-x-2">
+                <div class="w-8 h-8 rounded-full bg-indigo-100 flex items-center justify-center text-indigo-600 text-sm font-medium">JM</div>
+              </div>
+              <span class="text-xs text-amber-600">Due today</span>
+            </div>
+          </div>
+
+          <!-- Task Card 5 -->
+          <div class="bg-white border rounded-xl p-5 hover:shadow-md transition-shadow">
+            <div class="flex justify-between items-start mb-3">
+              <h3 class="font-medium">Client Presentation</h3>
+              <div class="flex space-x-2">
+                <button class="text-yellow-500">
+                  <i class="fas fa-star"></i>
+                </button>
+                <button class="text-gray-400 hover:text-gray-600">
+                  <i class="fas fa-ellipsis-v"></i>
+                </button>
+              </div>
+            </div>
+            <p class="text-sm text-gray-600 mb-4">Prepare slides and talking points for the client presentation next week.</p>
+            <div class="flex items-center justify-between text-sm">
+              <div class="flex items-center space-x-2">
+                <span class="w-2 h-2 bg-red-500 rounded-full"></span>
+                <span class="text-gray-600">High Priority</span>
+              </div>
+              <span class="text-gray-500">Due: Jul 1</span>
+            </div>
+            <div class="mt-4 pt-4 border-t flex items-center justify-between">
+              <div class="flex -space-x-2">
+                <div class="w-8 h-8 rounded-full bg-yellow-100 flex items-center justify-center text-yellow-600 text-sm font-medium">AB</div>
+                <div class="w-8 h-8 rounded-full bg-teal-100 flex items-center justify-center text-teal-600 text-sm font-medium">CD</div>
+              </div>
+              <span class="text-xs text-gray-500">3 days left</span>
+            </div>
+          </div>
+
+          <!-- Add New Task Card -->
+          <div class="border-2 border-dashed border-gray-300 rounded-xl p-5 hover:bg-gray-50 flex flex-col items-center justify-center cursor-pointer">
+            <div class="w-10 h-10 rounded-full bg-indigo-100 flex items-center justify-center text-indigo-600 mb-2">
+              <i class="fas fa-plus"></i>
+            </div>
+            <p class="text-sm font-medium text-gray-600">Add New Task</p>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
